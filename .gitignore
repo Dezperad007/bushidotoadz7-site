@@ -1,0 +1,8 @@
+.vercel/
+.env
+.env.*
+*.bak
+*.bak-*
+*.bak*
+node_modules/
+.DS_Store
