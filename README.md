@@ -20,8 +20,12 @@ lore/ merch/          pages
 toad-kart/ tobyverse/ pages
 404.html              not-found page
 assets/               shared styles (style.css), scripts (main.js), images and the page background videos
-api/og.js             small function that serves the social share image (/og.jpg)
+api/og.js             small function that serves a random social share image (/og.jpg)
 vercel.json           clean URLs and the /og.jpg rewrite
+assets/og-1.jpg       share card: Bushidø Toadz7 brand lockup
+assets/og-3.jpg       share card: 武士道 calligraphy on paper
+assets/og-4.jpg       share card: the dojo and the games
+assets/og-5.jpg       share card: obsidian crest
 ```
 
 To add a page, copy `lore/index.html` into a new folder, edit the content, and add a nav link on every page.
