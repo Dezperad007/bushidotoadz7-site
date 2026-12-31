@@ -194,3 +194,15 @@ mark.arc-hit{background:rgba(232,189,87,.38);color:#fff6df;border-radius:3px;pad
 .arc,.arc *{font-variant-numeric:lining-nums}
 .arc .arc-tab-n{font-variant-numeric:lining-nums tabular-nums}
 .tw-lore,.tw-lore *{font-variant-numeric:lining-nums}
+
+/* Playable archived videos */
+.arc-media .arc-video{
+  display:block;width:auto;max-width:100%;max-height:640px;height:auto;
+  border-radius:12px;border:1px solid rgba(212,168,75,.35);
+  box-shadow:0 6px 24px rgba(0,0,0,.45);background:#0b0a0d;
+  object-fit:contain;color-scheme:dark;
+}
+.arc-media .arc-video:focus-visible{outline:2px solid #f6d68a;outline-offset:3px}
+.arc-video-credit{margin-top:7px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:.9rem;color:#9a93a6}
+.arc-video-credit a{display:inline;line-height:inherit;color:#c4b8a0;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:640px){.arc-media .arc-video{width:100%}}
