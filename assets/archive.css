@@ -189,3 +189,8 @@ mark.arc-hit{background:rgba(232,189,87,.38);color:#fff6df;border-radius:3px;pad
   .tw-lore.tw-lore-a .tw-arch-links{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 16px}
   .tw-lore.tw-lore-a a.tw-arch{gap:6px}
 }
+
+/* Use full-height numerals so handles, dates and counts are unambiguous. */
+.arc,.arc *{font-variant-numeric:lining-nums}
+.arc .arc-tab-n{font-variant-numeric:lining-nums tabular-nums}
+.tw-lore,.tw-lore *{font-variant-numeric:lining-nums}
