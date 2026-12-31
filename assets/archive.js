@@ -151,16 +151,31 @@
     u.searchParams.set('a','all');u.searchParams.delete('q');
     history.pushState(null,'',u.pathname+u.search+'#'+id);
     apply(false);
-    target.scrollIntoView({behavior:'smooth',block:'start'});
+    target.scrollIntoView({behavior:'instant',block:'start'});
   });
   window.addEventListener('popstate',function(){readState();apply(false)});
 
-  // deep link to a post: make sure it is visible, then scroll to it
-  if(location.hash){
+  // deep link to a post: make sure it is visible, then land on it.
+  // Images above the target load lazily and can shift layout, so re-land once they settle.
+  function landOnHash(){
+    if(!location.hash)return;
     var el=document.getElementById(location.hash.slice(1));
-    if(el&&el.classList.contains('arc-post')){
-      if(el.hidden){current='all';input.value='';apply(false)}
-      setTimeout(function(){el.scrollIntoView({block:'start'})},50);
-    }
+    if(!el)return;
+    if(el.classList.contains('arc-post')&&el.hidden){current='all';input.value='';apply(false)}
+    var jump=function(){el.scrollIntoView({behavior:'instant',block:'start'})};
+    jump();
+    var imgs=[].slice.call(document.images).filter(function(im){
+      return !im.complete && (im.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    var pending=imgs.length;
+    imgs.forEach(function(im){
+      var done=function(){pending--; if(pending<=0)jump()};
+      im.addEventListener('load',done,{once:true});
+      im.addEventListener('error',done,{once:true});
+    });
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){jump()});
+    window.addEventListener('load',function(){setTimeout(jump,50)},{once:true});
   }
+  landOnHash();
+  window.addEventListener('hashchange',landOnHash);
 })();
