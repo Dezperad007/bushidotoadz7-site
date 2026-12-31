@@ -1,4 +1,4 @@
-/* Copy public archive links and open the native share sheet on phones. */
+/* Copy public archive links. */
 (function(){
   var live=document.createElement('div');
   live.className='arc-copy-live';
@@ -86,13 +86,6 @@
     announce('could not copy automatically. copy the selected link.');
   }
 
-  var all=document.getElementById('arc-share');
-  var ua=navigator.userAgent||'';
-  var phone=/Android|iPhone|iPod|Windows Phone/i.test(ua)||
-    !!(navigator.userAgentData&&navigator.userAgentData.mobile)||
-    !!(window.matchMedia&&window.matchMedia('(pointer: coarse) and (max-width: 800px)').matches);
-  var native=phone&&typeof navigator.share==='function';
-
   document.querySelectorAll('.arc-copy[data-copy-link]').forEach(function(button){
     var group=button.parentElement;
     var link=group.querySelector('#arc-share,.arc-post-share');
@@ -106,7 +99,7 @@
       button.classList.add('is-copied');
       announce('copied');
       timer=setTimeout(function(){
-        label.textContent='copy link';
+        label.textContent='copy';
         button.classList.remove('is-copied');
       },1800);
     }
@@ -121,24 +114,5 @@
       }else finish(legacyCopy(text,button),text);
     });
 
-    if(native){
-      var more=document.createElement('button');
-      more.type='button';
-      more.className='arc-copy arc-native-share';
-      more.textContent='share…';
-      var post=link.closest('.arc-post');
-      var name=post?post.querySelector('.arc-handle').textContent+' · '+post.querySelector('.arc-num').textContent:'';
-      var title=post?name+' — the lore archive':'the lore archive | Bushidø Toadz7';
-      more.setAttribute('aria-label',post?'share '+name+' through another app':'share the lore archive through another app');
-      more.addEventListener('click',function(){
-        try{
-          var result=navigator.share({title:title,url:target(link)});
-          if(result&&result.catch)result.catch(function(e){
-            if(!e||e.name!=='AbortError')manual(target(link),more);
-          });
-        }catch(e){manual(target(link),more)}
-      });
-      button.insertAdjacentElement('afterend',more);
-    }
   });
 })();
