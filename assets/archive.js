@@ -100,6 +100,9 @@
       t.setAttribute('href',u.pathname+u.search);
     });
     none.hidden=shown!==0;
+    posts.forEach(function(p){
+      if(p.hidden){var v=p.querySelector('video');if(v&&!v.paused)v.pause()}
+    });
     var scope=current==='all'?'':(' in @'+current);
     if(q)countEl.textContent=shown+' of '+inTab+' posts'+scope;
     else countEl.textContent=inTab+' posts'+scope;
@@ -172,6 +175,11 @@
       updateShare();
     });
   });
+
+  list.addEventListener('play',function(e){
+    if(e.target.tagName!=='VIDEO')return;
+    list.querySelectorAll('video').forEach(function(v){if(v!==e.target&&!v.paused)v.pause()});
+  },true);
 
   window.addEventListener('popstate',function(){readState();apply(false)});
 
