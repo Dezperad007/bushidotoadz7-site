@@ -5,6 +5,9 @@
 .arc-back{margin:0 0 18px}
 .arc-back a{font-family:"Cinzel",Georgia,serif;font-weight:700;letter-spacing:.12em;font-size:.82rem;text-transform:lowercase;color:#e8bd57;text-decoration:none}
 .arc-back a:hover{color:#f6d68a;text-decoration:underline}
+.arc-back{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.arc-back .arc-share{display:inline-flex;align-items:center;gap:8px;text-transform:none;margin-left:auto;padding:6px 0}
+.arc-back a:focus-visible{outline:2px solid #f6d68a;outline-offset:4px}
 .arc-hero{text-align:center;margin:0 auto 26px;position:relative;padding-top:6px}
 .arc-kanji{
   display:block;font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;font-weight:700;
@@ -186,3 +189,8 @@ mark.arc-hit{background:rgba(232,189,87,.38);color:#fff6df;border-radius:3px;pad
   .tw-lore.tw-lore-a .tw-arch-links{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 16px}
   .tw-lore.tw-lore-a a.tw-arch{gap:6px}
 }
+
+/* Use full-height numerals so handles, dates and counts are unambiguous. */
+.arc,.arc *{font-variant-numeric:lining-nums}
+.arc .arc-tab-n{font-variant-numeric:lining-nums tabular-nums}
+.tw-lore,.tw-lore *{font-variant-numeric:lining-nums}

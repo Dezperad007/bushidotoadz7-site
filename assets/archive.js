@@ -110,6 +110,18 @@
       if(raw)u.searchParams.set('q',raw);else u.searchParams.delete('q');
       history.replaceState(null,'',u.pathname+u.search+u.hash);
     }
+    updateShare();
+  }
+
+  // Share the public archive, preserving the current search and account tab.
+  var share=document.getElementById('arc-share');
+  var shareText="the lore archive 🌀 every original post from @toadgod1017, @ahushbeforedawn and @sat0ai, kept by the pond 🍃 #TobyWorld";
+  function updateShare(){
+    if(!share)return;
+    var p=params();
+    var target="https://bushidotoadz7.xyz/lore/archive/";
+    if((p.get('q')||'').trim()||p.has('a'))target+=location.search;
+    share.setAttribute('href','https://x.com/intent/post?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent(target));
   }
 
   readState();
@@ -153,6 +165,14 @@
     apply(false);
     target.scrollIntoView({behavior:'instant',block:'start'});
   });
+  ['pointerdown','keydown','focus','click','auxclick','contextmenu'].forEach(function(type){
+    if(!share)return;
+    share.addEventListener(type,function(){
+      if(timer){clearTimeout(timer);timer=null;apply(true)}
+      updateShare();
+    });
+  });
+
   window.addEventListener('popstate',function(){readState();apply(false)});
 
   // deep link to a post: make sure it is visible, then land on it.
