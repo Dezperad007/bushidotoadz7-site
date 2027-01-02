@@ -412,3 +412,19 @@ footer.has-coin-fold .footer-links{
   .coin-fold-toggle{order:1;justify-self:auto;margin-top:8px;font-size:.9em;padding:3px 12px 3px 14px}
   .coin-fold-body{order:2;margin:8px 0 0}
 }
+
+/* Homepage actions, lore links and discreet footer links */
+.hero-main .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:46px}
+.hero-social{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:14px;font-size:.9rem;color:var(--mut)}
+.hero-social a,.hero-social a:visited{display:inline-flex;align-items:center;min-height:36px;padding:5px 15px;border:1px solid #d4a84b55;border-radius:999px;background:rgba(11,10,13,.35);color:#c4b8a0;text-decoration:none}
+.hero-social a:hover{color:var(--gold);border-color:var(--gold)}
+.hero-main .btn:focus-visible,.hero-social a:focus-visible,footer .footer-extra a:focus-visible{outline:2px solid #f3deb0;outline-offset:3px}
+#more{scroll-margin-top:65px}
+.lore-card-links{display:flex;flex-wrap:wrap;gap:4px 20px}
+footer .footer-extra{margin:12px 0;font-size:.8rem;line-height:1.8}
+footer .footer-extra a,footer .footer-extra a:visited{color:#b9b2a6;text-decoration:none;white-space:nowrap}
+footer .footer-extra a:hover{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){
+ .hero-social{justify-content:center}
+ #more{scroll-margin-top:130px}
+}
